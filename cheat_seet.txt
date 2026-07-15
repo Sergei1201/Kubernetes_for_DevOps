@@ -1,0 +1,25 @@
+# Kubernetes cheat sheet
+# Install Kubernetes on your Ubuntu machine
+
+# The easiest one-liner install by Rancher
+curl -sFl https://get.k3s.io | sh -
+
+# Check the the status
+sudo systemctl status k3s
+
+# Get nodes configuration
+sudo k3s kubectl get nodes
+
+# Access the cluster
+sudo k3s kubectl get pods --all-namespaces
+
+# The token for joining other nodes
+sudo cat /var/lib/rancher/k3s/server/node-token
+
+# Add worker nodes to your cluster
+curl -sFl https://get.k3s.io | K3S_URL=https://<master-ip>:643 K3S_TOKEN=<token-from-master> sh -
+
+# Get API resources
+sudo kubectl api-resources
+
+
