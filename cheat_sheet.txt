@@ -22,4 +22,5 @@ curl -sFl https://get.k3s.io | K3S_URL=https://<master-ip>:643 K3S_TOKEN=<token-
 # Get API resources
 sudo kubectl api-resources
 
-
+# Describe node 
+sudo kubectl describe node
