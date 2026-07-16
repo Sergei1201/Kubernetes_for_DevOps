@@ -24,3 +24,18 @@ sudo kubectl api-resources
 
 # Describe node 
 sudo kubectl describe node
+
+# Run a pod 
+kubectl run nginx --image=nginx:1.14.2
+
+# Expose port
+kubectl expose
+
+# Delete resource
+kubectl delete pod nginx
+
+# Get info on pods
+kubectl get po -o wide -A
+
+# Get logs of a pod
+kubectl logs
