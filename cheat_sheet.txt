@@ -22,8 +22,8 @@ curl -sFl https://get.k3s.io | K3S_URL=https://<master-ip>:643 K3S_TOKEN=<token-
 # Get API resources
 sudo kubectl api-resources
 
-# Describe node 
-sudo kubectl describe node
+#Describe node 
+sudo kubectl describe node (node_name)
 
 # Run a pod 
 kubectl run nginx --image=nginx:1.14.2
@@ -39,3 +39,16 @@ kubectl get po -o wide -A
 
 # Get logs of a pod
 kubectl logs
+
+# Create deployment
+kubectl apply -f (filename)
+
+# Delete deploymeht
+kubectl delete deployment (deployment_name)
+
+# Deamon set
+kubectl get ds -A
+
+# Get deploy
+kubectl get deploy
+
