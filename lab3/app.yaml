@@ -55,6 +55,10 @@ spec:
     - port: 8080
       targetPort: 8080
       name: http
+    - name: alt-http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
 
 ---
 # App Deploy
@@ -82,5 +86,5 @@ spec:
               name: http
           env:
             - name: REDIS_ENDPOINT_URL # Mapping the env variable to Redis according to the task instructions
-              value: "redis://redis-0.redis:6379" # Since we create redis as a statefulset, we're creating redis-0 pod with the standard port of 6379 (map to redis)
+              value: "redis://redis-0.redis:6379" # Since we create redis as a statefulset, we're creating redis-0 pod with the standard port of 6379 (map to redis), use kubernetes DNS: redis-0.redis resolves to the redis pods's ip address inside the cluster
           
