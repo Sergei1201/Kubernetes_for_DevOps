@@ -52,3 +52,8 @@ kubectl get ds -A
 # Get deploy
 kubectl get deploy
 
+# Kubernetes Networking and Storage
+kubectl get svc
+kubectl get pvc
+kubectl get pv
+kubectl get sc

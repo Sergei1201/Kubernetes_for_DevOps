@@ -1,0 +1,86 @@
+---
+# Redis Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  labels:
+    app: redis
+spec:
+  clusterIP: None # headless service for stable network identity
+  selector:
+    app: redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+      name: redis
+
+---
+# Redis StatefulSet
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis
+spec:
+  serviceName: redis
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine # Redis image
+          ports:
+            - containerPort: 6379
+              name: redis
+
+---
+# Chat Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-app
+  labels:
+    app: chat-app
+spec:
+  type: ClusterIP
+  selector:
+    app: chat-app
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http
+
+---
+# App Deploy
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-app
+  labels:
+    app: chat-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat-app
+  template:
+    metadata:
+      labels:
+        app: chat-app
+    spec:
+      containers:
+        - name: chat-app
+          image: rayhimself/basic-redis-chat-app-api:latest
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: REDIS_ENDPOINT_URL # Mapping the env variable to Redis according to the task instructions
+              value: "redis://redis-0.redis:6379" # Since we create redis as a statefulset, we're creating redis-0 pod with the standard port of 6379 (map to redis)
+          
